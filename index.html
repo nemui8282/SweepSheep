@@ -27,12 +27,12 @@
 
 /* メッセージ画像の拡大 */
 #finalLayer img {
-  transform: scale(1.0);
+  transform: translateY(-15px) scale(1.15);
 }
 
 /* 点滅テキストを上に移動 */
 #almost {
-  transform: translateY(-50px);
+  transform: translateY(-30px);
 }
 
 /* リプレイボタンを上に移動 */
@@ -65,7 +65,7 @@
 // 調整用：匹数、摩擦、抵抗回数
 const COPIES=8, FRICTION=.87, RETURN_LIMIT=2;
 // メッセージ解放条件：画面全体と中央に残ってよい羊の数
-const CLEAR_TOTAL=105, CLEAR_CENTER=8;
+const CLEAR_TOTAL=94, CLEAR_CENTER=3;
 const c=document.querySelector('canvas'),ctx=c.getContext('2d'),hint=document.querySelector('#hint'),message=document.querySelector('#message');
 let W,H,R,sheep=[],pending=[],pointer=null,last=0,clock=0,ready=false,won=false;
 const rand=(a,b)=>a+Math.random()*(b-a), images=[];
