@@ -37,7 +37,7 @@
 
 /* リプレイボタンを上に移動 */
 #message #again {
-  transform: translateY(-40px);
+  transform: translateY(-50px);
 }
 
 </style></head><body><canvas id="field" aria-label="羊をスワイプして追い払う"></canvas><div id="hint">羊たちを追い払おう！</div><main id="message"><h1 id="messageStage">
@@ -82,7 +82,7 @@ for(const s of sheep){let active=clock-s.touch<35;let awake=s.kind!==4||s.hits>=
 let gx=Math.floor(s.x/cell),gy=Math.floor(s.y/cell);for(let x=gx-1;x<=gx+1;x++)for(let y=gy-1;y<=gy+1;y++)for(const b of grid.get(x+','+y)||[]){if(b===s)continue;let dx=s.x-b.x,dy=s.y-b.y,d=Math.hypot(dx,dy),min=(s.r+b.r)*.48;if(d>.01&&d<min){let f=(min-d)*.012*dt;s.vx+=dx/d*f;s.vy+=dy/d*f;}}
 s.x+=s.vx*dt;s.y+=s.vy*dt;s.a+=s.vx*.003*dt;let f=Math.pow(FRICTION,dt);s.vx*=f;s.vy*=f;}
 if(!won){const z=zone();const central=sheep.filter(s=>s.x>z.l&&s.x<z.r&&s.y>z.t&&s.y<z.b).length;if(sheep.length<112)message.classList.add('reveal');if(central<=CLEAR_CENTER&&sheep.length<=CLEAR_TOTAL){won=true;message.classList.add('show','reveal');hint.style.opacity=0;}}
-if(won){const z=zone();for(const s of sheep){s.x=Math.max(-s.r*.2,Math.min(W+s.r*.2,s.x));s.y=Math.max(-s.r*.2,Math.min(H+s.r*.2,s.y));protect(s,z);}}
+if(won){const z=zone();z.l+=15;z.r-=15;z.t+=20;z.b-=20;for(const s of sheep){s.x=Math.max(-s.r*.2,Math.min(W+s.r*.2,s.x));s.y=Math.max(-s.r*.2,Math.min(H+s.r*.2,s.y));protect(s,z);}}
 sheep=sheep.filter(s=>{if(s.x<-s.r||s.x>W+s.r||s.y<-s.r||s.y>H+s.r){if(s.kind===3&&s.returns<RETURN_LIMIT){s.returns++;pending.push({s,at:clock+rand(90,180)});}return false;}return true;});if(!sheep.length&&!pending.length&&!won){won=true;message.classList.add('show','reveal');hint.style.opacity=0;}}
 function frame(t){let dt=Math.min(2,(t-last)/16.667||1);last=t;if(ready)step(dt);ctx.clearRect(0,0,W,H);for(const s of sheep){ctx.save();ctx.translate(s.x,s.y);ctx.rotate(s.a);ctx.drawImage(images[s.img],-s.r,-s.r,s.r*2,s.r*2);ctx.restore();}requestAnimationFrame(frame);}
 c.addEventListener('pointerdown',e=>{if(!ready||pointer)return;pointer={id:e.pointerId,x:e.clientX,y:e.clientY};c.setPointerCapture(e.pointerId);hint.style.opacity=0;});
