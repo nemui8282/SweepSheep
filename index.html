@@ -71,7 +71,7 @@
 // 調整用：匹数、摩擦、抵抗回数
 const COPIES=8, FRICTION=.87, RETURN_LIMIT=2;
 // メッセージ解放条件：画面全体と中央に残ってよい羊の数
-const CLEAR_TOTAL=40, CLEAR_CENTER=3;
+const CLEAR_TOTAL=20, CLEAR_CENTER=3;
 const c=document.querySelector('canvas'),ctx=c.getContext('2d'),hint=document.querySelector('#hint'),message=document.querySelector('#message');
 let W,H,R,sheep=[],pending=[],pointer=null,last=0,clock=0,ready=false,won=false;
 const rand=(a,b)=>a+Math.random()*(b-a), images=[];
