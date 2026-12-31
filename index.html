@@ -19,6 +19,27 @@
 @keyframes softBlink{0%,100%{opacity:1}50%{opacity:.25}}
 .finalFallback{font-size:clamp(16px,4.5vw,26px);line-height:1.7}
 @media(prefers-reduced-motion:reduce){.messageLayer{transition:none!important}#almost{animation:none}}
+
+/* タイトル画像の拡大 */
+#introLayer img {
+  transform: scale(1.3);
+}
+
+/* メッセージ画像の拡大 */
+#finalLayer img {
+  transform: scale(1.6);
+}
+
+/* 点滅テキストを上に移動 */
+#almost {
+  transform: translateY(-50px);
+}
+
+/* リプレイボタンを上に移動 */
+#message #again {
+  transform: translateY(-40px);
+}
+
 </style></head><body><canvas id="field" aria-label="羊をスワイプして追い払う"></canvas><div id="hint">羊たちを追い払おう！</div><main id="message"><h1 id="messageStage">
   <span class="messageLayer" id="introLayer">
     <img src="title.png" alt="Happy New Year!" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
