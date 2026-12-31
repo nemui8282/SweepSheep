@@ -37,7 +37,7 @@
 
 /* リプレイボタンを上に移動 */
 #message #again {
-  transform: translateY(-5px);
+  transform: translateY(-10px);
 }
 
 /* メッセージの切り替え演出 */
@@ -79,8 +79,8 @@ function resize(){const ow=W,oh=H;W=innerWidth;H=innerHeight;R=Math.min(W/7,H/11
 addEventListener('resize',resize);resize();
 function reset(){won=false;clock=0;pointer=null;pending=[];message.classList.remove('show','reveal');hint.style.opacity=1;hint.textContent='羊たちを追い払おう！';let kinds=[...Array(42).fill(0),...Array(21).fill(1),...Array(21).fill(2),...Array(14).fill(3),...Array(14).fill(4)];for(let i=kinds.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[kinds[i],kinds[j]]=[kinds[j],kinds[i]];}sheep=Array.from({length:14*COPIES},(_,i)=>{let scale=rand(.8,1.18),j=i%42;return {img:i%14,x:(j%6+.5)*W/6+rand(-R*.4,R*.4),y:(Math.floor(j/6)+.5)*H/7+rand(-R*.4,R*.4),vx:0,vy:0,a:rand(-.3,.3),scale,r:R*scale,kind:kinds[i]||0,hits:0,returns:0,touch:-100,phase:rand(0,6.28),cool:0};});}
 function zone(){const h=message.querySelector('h1').getBoundingClientRect(), b=message.querySelector('#again').getBoundingClientRect();const ps=[...message.querySelectorAll('p')].map(e=>e.getBoundingClientRect());return {l:Math.min(h.left,b.left,...ps.map(p=>p.left))-10,r:Math.max(h.right,b.right,...ps.map(p=>p.right))+10,t:h.top-8,b:b.bottom+8};}
-function overlap(s,z){const pad=s.r*1.42;return s.x+pad>z.l&&s.x-pad<z.r&&s.y+pad>z.t&&s.y-pad<z.b;}
-function protect(s,z){if(!overlap(s,z))return;const p=s.r*1.42;const choices=[{d:Math.abs(s.x-(z.l-p)),x:z.l-p,y:s.y},{d:Math.abs(s.x-(z.r+p)),x:z.r+p,y:s.y},{d:Math.abs(s.y-(z.t-p)),x:s.x,y:z.t-p},{d:Math.abs(s.y-(z.b+p)),x:s.x,y:z.b+p}];const valid=choices.filter(q=>q.x>=-s.r*.3&&q.x<=W+s.r*.3&&q.y>=-s.r*.3&&q.y<=H+s.r*.3);const q=(valid.length?valid:choices).sort((a,b)=>a.d-b.d)[0];s.x=q.x;s.y=q.y;s.vx=(q.x<W/2?-1:1)*.35;s.vy=(q.y<H/2?-1:1)*.35;}
+function overlap(s,z){const pad=s.r*1.05;return s.x+pad>z.l&&s.x-pad<z.r&&s.y+pad>z.t&&s.y-pad<z.b;}
+function protect(s,z){if(!overlap(s,z))return;const p=s.r*1.05;const choices=[{d:Math.abs(s.x-(z.l-p)),x:z.l-p,y:s.y},{d:Math.abs(s.x-(z.r+p)),x:z.r+p,y:s.y},{d:Math.abs(s.y-(z.t-p)),x:s.x,y:z.t-p},{d:Math.abs(s.y-(z.b+p)),x:s.x,y:z.b+p}];const valid=choices.filter(q=>q.x>=-s.r*.3&&q.x<=W+s.r*.3&&q.y>=-s.r*.3&&q.y<=H+s.r*.3);const q=(valid.length?valid:choices).sort((a,b)=>a.d-b.d)[0];s.x=q.x;s.y=q.y;s.vx=(q.x<W/2?-1:1)*.35;s.vy=(q.y<H/2?-1:1)*.35;}
 function step(dt){clock+=dt;for(let i=pending.length-1;i>=0;i--){let p=pending[i];if(clock>=p.at){let s=p.s,side=Math.floor(rand(0,4));s.x=side===0?0:side===1?W:rand(R,W-R);s.y=side===2?0:side===3?H:rand(R,H-R);s.vx=(W/2-s.x)*.025;s.vy=(H/2-s.y)*.025;sheep.push(s);pending.splice(i,1);}}
 // 近傍の羊だけをグリッドで検索
 const grid=new Map(),cell=R*2.5;for(const s of sheep){let key=Math.floor(s.x/cell)+','+Math.floor(s.y/cell);if(!grid.has(key))grid.set(key,[]);grid.get(key).push(s);}
