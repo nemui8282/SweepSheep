@@ -37,7 +37,13 @@
 
 /* リプレイボタンを上に移動 */
 #message #again {
-  transform: translateY(-50px);
+  transform: translateY(-70px);
+}
+
+/* メッセージの切り替え演出 */
+.messageLayer {
+  transition-duration: 2s;
+  transition-timing-function: ease-in-out;
 }
 
 </style></head><body><canvas id="field" aria-label="羊をスワイプして追い払う"></canvas><div id="hint">羊たちを追い払おう！</div><main id="message"><h1 id="messageStage">
