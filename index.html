@@ -37,7 +37,7 @@
 
 /* リプレイボタンを上に移動 */
 #message #again {
-  transform: translateY(-1px);
+  transform: translateY(-5px);
 }
 
 /* メッセージの切り替え演出 */
@@ -87,9 +87,9 @@ const grid=new Map(),cell=R*2.5;for(const s of sheep){let key=Math.floor(s.x/cel
 for(const s of sheep){let active=clock-s.touch<35;let awake=s.kind!==4||s.hits>=4;if(!active&&awake){s.vx+=Math.cos(clock*.012+s.phase)*.035*dt;s.vy+=Math.sin(clock*.014+s.phase)*.035*dt;if(s.kind===2&&!won){s.vx+=(W/2-s.x)*.0005*dt;s.vy+=(H/2-s.y)*.0005*dt;}}
 let gx=Math.floor(s.x/cell),gy=Math.floor(s.y/cell);for(let x=gx-1;x<=gx+1;x++)for(let y=gy-1;y<=gy+1;y++)for(const b of grid.get(x+','+y)||[]){if(b===s)continue;let dx=s.x-b.x,dy=s.y-b.y,d=Math.hypot(dx,dy),min=(s.r+b.r)*.48;if(d>.01&&d<min){let f=(min-d)*.012*dt;s.vx+=dx/d*f;s.vy+=dy/d*f;}}
 s.x+=s.vx*dt;s.y+=s.vy*dt;s.a+=s.vx*.003*dt;let f=Math.pow(FRICTION,dt);s.vx*=f;s.vy*=f;}
-if(!won){const z=zone();const central=sheep.filter(s=>s.x>z.l&&s.x<z.r&&s.y>z.t&&s.y<z.b).length;if(sheep.length<112)message.classList.add('reveal');if(central<=CLEAR_CENTER&&sheep.length<=CLEAR_TOTAL){won=true;message.classList.add('show','reveal');hint.style.opacity=0;}}
+if(!won){const z=zone();const central=sheep.filter(s=>s.x>z.l&&s.x<z.r&&s.y>z.t&&s.y<z.b).length;if(sheep.length<112)message.classList.add('reveal');if(central<=CLEAR_CENTER&&sheep.length<=CLEAR_TOTAL)won=true;pending=[];message.classList.add('show','reveal');hint.style.opacity=0;}}
 if(won){const z=zone();z.l+=15;z.r-=15;z.t+=20;z.b-=20;for(const s of sheep){s.x=Math.max(-s.r*.2,Math.min(W+s.r*.2,s.x));s.y=Math.max(-s.r*.2,Math.min(H+s.r*.2,s.y));protect(s,z);}}
-sheep=sheep.filter(s=>{if(s.x<-s.r||s.x>W+s.r||s.y<-s.r||s.y>H+s.r){if(s.kind===3&&s.returns<RETURN_LIMIT){s.returns++;pending.push({s,at:clock+rand(90,180)});}return false;}return true;});if(!sheep.length&&!pending.length&&!won){won=true;message.classList.add('show','reveal');hint.style.opacity=0;}}
+sheep=sheep.filter(s=>{if(s.x<-s.r||s.x>W+s.r||s.y<-s.r||s.y>H+s.r){if(!won&&s.kind===3&&s.returns<RETURN_LIMIT){s.returns++;pending.push({s,at:clock+rand(90,180)});}return false;}return true;});if(!sheep.length&&!pending.length&&!won){won=true;message.classList.add('show','reveal');hint.style.opacity=0;}}
 function frame(t){let dt=Math.min(2,(t-last)/16.667||1);last=t;if(ready)step(dt);ctx.clearRect(0,0,W,H);for(const s of sheep){ctx.save();ctx.translate(s.x,s.y);ctx.rotate(s.a);ctx.drawImage(images[s.img],-s.r,-s.r,s.r*2,s.r*2);ctx.restore();}requestAnimationFrame(frame);}
 c.addEventListener('pointerdown',e=>{if(!ready||pointer)return;pointer={id:e.pointerId,x:e.clientX,y:e.clientY};c.setPointerCapture(e.pointerId);hint.style.opacity=0;});
 c.addEventListener('pointermove',e=>{if(!pointer||pointer.id!==e.pointerId)return;let dx=e.clientX-pointer.x,dy=e.clientY-pointer.y,len=Math.hypot(dx,dy);if(len<1)return;for(let i=sheep.length-1;i>=0;i--){let s=sheep[i],t=Math.max(0,Math.min(1,((s.x-pointer.x)*dx+(s.y-pointer.y)*dy)/(len*len))),d=Math.hypot(s.x-pointer.x-t*dx,s.y-pointer.y-t*dy);if(d>s.r*.65)continue;if(clock-s.touch>9)s.hits++;s.touch=clock;let resistance=s.kind===1&&s.hits<5?.35:s.kind===4&&s.hits<4?.12:1;let force=Math.min(R*.28,len*.42+1)*(1-d/(s.r*.8))*resistance;s.vx+=dx/len*force;s.vy+=dy/len*force;let speed=Math.hypot(s.vx,s.vy),cap=R*.38;if(speed>cap){s.vx*=cap/speed;s.vy*=cap/speed;} }pointer.x=e.clientX;pointer.y=e.clientY;});
